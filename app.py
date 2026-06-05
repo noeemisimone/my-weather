@@ -30,7 +30,7 @@ def login_required(f):
 @app.context_processor
 def inject_current_user():
     user_id = session.get("user_id")
-    current_user = User.query.get(user_id) if user_id else None
+    current_user = db.session.get(User, user_id) if user_id else None
     return {"current_user": current_user}
 
 
@@ -52,7 +52,7 @@ def login():
 
         user = User.query.filter_by(username=username).first()
         if user is None or not user.check_password(password):
-            flash("Wrong username or password", "error")
+            flash("Username o password errati", "error")
             return render_template("login.html", form=form)
 
         session["user_id"] = user.id
@@ -141,7 +141,7 @@ def Roma():
 def dashboard():
     weather = format_weather(get_weather("Rome,IT"))
     forecast = get_forecast("Rome,IT")
-    user = User.query.get(session["user_id"])
+    user = db.session.get(User, session["user_id"])
     saved_cities = user.cities
     return render_template(
         "dashboard.html",
@@ -203,7 +203,7 @@ def history():
 @app.route("/profile")
 @login_required
 def profile():
-    user = User.query.get(session["user_id"])
+    user = db.session.get(User, session["user_id"])
     cities_count = len(user.cities)
     searches_count = SearchHistory.query.filter_by(user_id=user.id).count()
 
@@ -233,7 +233,7 @@ def save_city():
     lat = request.form.get("lat", type=float)
     lon = request.form.get("lon", type=float)
 
-    user = User.query.get(session["user_id"])
+    user = db.session.get(User, session["user_id"])
 
     existing = City.query.filter_by(user_id=user.id, name=city_name).first()
     if existing:
