@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}500 — Errore del server{% endblock %}
+
+{% block content %}
+<section class="error-page text-center">
+    <h1 class="error-code">500</h1>
+    <h2 class="error-title">Qualcosa è andato storto</h2>
+    <p class="error-message">Si è verificato un errore imprevisto. Riprova tra qualche istante.</p>
+    <a href="/dashboard" class="btn btn-primary">Torna alla dashboard</a>
+</section>
+{% endblock %}
