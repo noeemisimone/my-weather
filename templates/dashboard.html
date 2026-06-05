@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}myWeather — Dashboard{% endblock %}
+
+{% block content %}
+{% set t = weather.temperature %}
+{% if t <= 10 %}
+    {% set climate = 'cold' %}
+{% elif t < 20 %}
+    {% set climate = 'cool' %}
+{% elif t < 27 %}
+    {% set climate = 'warm' %}
+{% else %}
+    {% set climate = 'hot' %}
+{% endif %}
+
+{% if climate == 'cold' %}
+<div class="weather-fx weather-fx--{{ climate }}" aria-hidden="true">
+    {% for _ in range(10) %}<span class="fx-particle"></span>{% endfor %}
+</div>
+{% endif %}
+
+<section class="hero">
+    <h1>{% for letter in weather.city %}<span class="hero-letter" style="animation-delay: {{ '%.2fs' | format(0.3 + loop.index0 * 0.07) }}">{% if letter == ' ' %}&nbsp;{% else %}{{ letter }}{% endif %}</span>{% endfor %}</h1>
+    <p class="hero-temp">{{ weather.temperature }}°C</p>
+    <p class="hero-description">{{ weather.description }}</p>
+    <p class="hero-humidity">Humidity: {{ weather.humidity }}%</p>
+</section>
+
+<div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+        <span>MYWEATHER</span><span>×</span><span>{{ weather.city | upper }}</span><span>×</span><span>LIVE</span><span>×</span><span>{{ weather.description | upper }}</span><span>×</span><span>{{ weather.temperature }}°C</span><span>×</span><span>MYWEATHER</span><span>×</span><span>{{ weather.city | upper }}</span><span>×</span><span>LIVE</span><span>×</span><span>{{ weather.description | upper }}</span><span>×</span><span>{{ weather.temperature }}°C</span><span>×</span>
+    </div>
+</div>
+
+{% if 'rain' in forecast | map(attribute='description') | join(' ') | lower %}
+<div class="rain-warning">
+    Heads up: rain expected in the next few hours.
+</div>
+{% endif %}
+
+<section class="forecast">
+    <h2>Next hours</h2>
+    <div class="forecast-row">
+        {% for entry in forecast %}
+        <div class="forecast-card">
+            <p class="forecast-time">{{ entry.time }}</p>
+            <p class="forecast-temp">{{ entry.temp }}°C</p>
+            <p class="forecast-description">{{ entry.description }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<div class="modal-overlay" id="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" aria-hidden="true">
+    <div class="modal-card">
+        <h3 class="modal-title" id="delete-modal-title">Are you sure?</h3>
+        <p class="modal-text">Do you want to remove <span class="modal-city">this city</span> from your saved list?</p>
+        <div class="modal-actions">
+            <button type="button" class="btn-cancel" id="modal-cancel">Keep it</button>
+            <button type="button" class="btn-confirm" id="modal-confirm">Remove</button>
+        </div>
+    </div>
+</div>
+
+<section class="saved-cities">
+    <h2>Saved cities</h2>
+    {% if not current_user.cities %}
+        <p class="saved-cities-empty">No saved cities yet. Search and save your favorite cities!</p>
+    {% else %}
+        <ul class="saved-cities-list">
+            {% for city in current_user.cities %}
+            <li class="saved-city">
+                <h3>{{ city.name }}</h3>
+                {% if city.country %}
+                    <p class="saved-city-country">{{ city.country }}</p>
+                {% endif %}
+                <form method="POST" action="/delete_city/{{ city.id }}" class="delete-city-form">
+                    <button type="submit" class="btn btn-danger">Remove</button>
+                </form>
+            </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</section>
+{% endblock %}

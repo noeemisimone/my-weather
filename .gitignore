@@ -1,0 +1,35 @@
+# Bytecode Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# File di ambiente (mai committare .env — il template .env.example sì)
+.env
+!.env.example
+
+# Cartella instance di Flask
+instance/
+
+# File database
+*.db
+*.sqlite3
+
+# Cache e report dei test (pytest / coverage)
+.pytest_cache/
+.coverage
+htmlcov/
+
+# File degli editor
+.vscode/
+.idea/
+*.swp
+
+# File di sistema
+.DS_Store
+Thumbs.db

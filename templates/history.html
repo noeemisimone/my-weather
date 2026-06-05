@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}myWeather — Storico Ricerche{% endblock %}
+
+{% block content %}
+<h1>Storico Ricerche</h1>
+<p class="subtitle">{{ total_searches }} ricerche totali</p>
+
+{% if not searches %}
+    <p>Nessuna ricerca effettuata ancora</p>
+{% else %}
+    <ul>
+        {% for search in searches %}
+            <li>
+                <strong>{{ search.city_name }}</strong>
+                — {{ search.searched_at.strftime('%d/%m/%Y alle %H:%M') }}
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}
+{% endblock %}

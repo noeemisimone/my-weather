@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}myWeather — Profile{% endblock %}
+
+{% block content %}
+<section class="profile">
+    <h1>Profile</h1>
+
+    <div class="profile-info">
+        <div class="profile-row">
+            <span class="profile-label">Username</span>
+            <span class="profile-value">{{ user.username }}</span>
+        </div>
+        <div class="profile-row">
+            <span class="profile-label">Email</span>
+            <span class="profile-value">{{ user.email }}</span>
+        </div>
+        <div class="profile-row">
+            <span class="profile-label">Member since</span>
+            <span class="profile-value">{{ user.created_at.strftime('%d/%m/%Y') }}</span>
+        </div>
+    </div>
+
+    <section class="profile-stats">
+        <h2>Statistiche</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <p class="stat-value">{{ cities_count }}</p>
+                <p class="stat-label">Città salvate</p>
+            </div>
+            <div class="stat-card">
+                <p class="stat-value">{{ searches_count }}</p>
+                <p class="stat-label">Ricerche totali</p>
+            </div>
+            <div class="stat-card">
+                <p class="stat-value">{{ most_searched_city or '—' }}</p>
+                <p class="stat-label">Città più cercata</p>
+            </div>
+        </div>
+    </section>
+
+    <a href="/logout" class="logout-btn">Logout</a>
+</section>
+{% endblock %}
